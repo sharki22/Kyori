@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Kyori.App/Kyori.App.csproj" />
+  <Project Path="Kyori.Core/Kyori.Core.csproj" />
+</Solution>
