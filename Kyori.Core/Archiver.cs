@@ -15,13 +15,12 @@ public class Archiver
 
   private byte[]? _data;
 
-  public void SavetoFile(string path)
+  public void SaveToFile(string path)
   {
     if (_data == null) return;
     File.WriteAllBytes(path, _data);
   }
 
-  public void SaveToFile(string path) => SavetoFile(path);
 
   public Archiver()
   {

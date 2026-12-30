@@ -114,9 +114,7 @@ public class HuffmanTree
     long totalBits = 0;
     foreach (byte b in data)
     {
-      string? code = _codes[b];
-      if (code == null)
-        throw new InvalidOperationException($"No Huffman code for byte {b}");
+      string? code = _codes[b] ?? throw new InvalidOperationException($"No Huffman code for byte {b}");
       totalBits += code.Length;
     }
 
@@ -172,8 +170,7 @@ public class HuffmanTree
   {
     if (originalLength == 0)
       return [];
-    if (originalLength < 0)
-      throw new ArgumentOutOfRangeException(nameof(originalLength));
+    ArgumentOutOfRangeException.ThrowIfNegative(originalLength);
     if (_root == null)
       throw new InvalidDataException("Huffman tree is not built");
 
@@ -196,10 +193,7 @@ public class HuffmanTree
     for (int bitPos = 0; bitPos < totalBits && produced < originalLength; bitPos++)
     {
       bool one = (packed[bitPos >> 3] & (1 << (7 - (bitPos & 7)))) != 0;
-      current = one ? current!.Right : current!.Left;
-      if (current == null)
-        throw new InvalidDataException("Archive contains an invalid code");
-
+      current = (one ? current.Right : current.Left) ?? throw new InvalidDataException("Archive contains an invalid code");
       if (current.IsLeaf)
       {
         result[produced++] = current.Symbol;
