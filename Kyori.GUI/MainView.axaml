@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Kyori.GUI"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Kyori.GUI.MainView"
+             x:DataType="local:MainViewModel">
+    <StackPanel Margin="20" Spacing="15" MaxWidth="500">
+
+        <TextBlock Text="Path to file" FontWeight="SemiBold" />
+        <Grid ColumnDefinitions="*, Auto" Margin="0,-10,0,0">
+            <TextBox Grid.Column="0"
+                     Text="{Binding FilePath}"
+                     PlaceholderText="Enter or Choose path"
+                     Margin="0,0,10,0"/>
+            <Button Grid.Column="1"
+                    Content="Обзор..."
+                    Click="BrowseButton_Click"/>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Content="Кодировать"
+                    Command="{Binding EncodeCommand}"
+                    Classes="accent"/>
+
+            <Button Content="Декодировать"
+                    Command="{Binding DecodeCommand}"/>
+        </StackPanel>
+
+        <!-- Статус выполнения -->
+        <TextBlock Text="{Binding StatusMessage}"
+                   Foreground="Gray"
+                   TextWrapping="Wrap"/>
+
+
+    </StackPanel>
+
+
+
+</UserControl>
